@@ -2,7 +2,7 @@
 
 Microservicio REST desarrollado con **Python** y **FastAPI** para generar contraseñas criptográficamente seguras y auditar la fortaleza de claves existentes.
 
-🔗 **Demo en vivo (Swagger UI):** [Probar API aquí](https://xxxxxx.com)
+🔗 **Demo en vivo (Swagger UI):** [Probar API aquí](https://password-security-api-r0y8.onrender.com/docs)
 
 ---
 
@@ -34,7 +34,7 @@ Microservicio REST desarrollado con **Python** y **FastAPI** para generar contra
 
 1. **Clona el repositorio:**
 
-       git clone https://github.com
+       git clone https://github.com/barrerasaezgonzalo/password-security-api
        cd password-api
 
 2. **Crea un entorno virtual (opcional pero recomendado):**
