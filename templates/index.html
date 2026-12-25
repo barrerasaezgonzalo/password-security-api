@@ -1,216 +1,249 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#09090b" />
-    <link rel="icon" type="image/x-icon" href="/static/img/favicon.ico" />
-    <title>Password Security API</title>
-    <link rel="stylesheet" href="/static/css/styles.css" />
 
-    <style>
-      .project-menu {
-        position: fixed;
-        left: 20px;
-        top: 50%;
-        transform: translateY(-50%);
-        z-index: 9999;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0;
-        padding: 8px;
-        border: 1px solid #27272a;
-        border-radius: 8px;
-        background: rgba(24, 24, 27, 0.9);
-        opacity: 0.5;
-        transition: opacity 300ms;
-      }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" type="image/x-icon" href="/static/img/favicon.ico" />
+  <title>Password Security API</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
 
-      .project-menu:hover,
-      .project-menu:focus-within {
-        opacity: 1;
-      }
+</head>
 
-      .project-menu a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-      }
+<body>
+  
+  <script>
+    fetch("/static/dock.html")
+      .then(response => response.text())
+      .then(html => {
+        document.body.insertAdjacentHTML("beforeend", html);
+      });
+  </script>
 
-      .project-menu img {
-        display: block;
-        object-fit: contain;
-      }
+  <main class="container">
+    <header class="header">
+      <section class="intro">
+        <h2>Password Security API.</h2>
+        <p>
+          Generate cryptographically secure passwords and evaluate the
+          strength of existing ones.
+        </p>
+      </section>
 
-      .project-menu-items {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 16px;
-        max-height: 0;
-        overflow: hidden;
-        opacity: 0;
-        transition: max-height 700ms ease, opacity 500ms ease;
-      }
+      <img src="/static/img/logo.png" width="100" alt="Password Security API" />
+    </header>
 
-      .project-menu:hover .project-menu-items,
-      .project-menu:focus-within .project-menu-items {
-        max-height: 200px;
-        opacity: 1;
-        padding-top: 16px;
-      }
-    </style>
-  </head>
+    <div class="tools-grid">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">01 / GENERATOR</span>
+            <h3>Password Generator</h3>
+            <p>Create a strong, random password.</p>
+          </div>
+          <span class="card-icon">✳</span>
+        </div>
 
-  <body>
-    <nav class="project-menu" aria-label="Other projects">
-      <a
-        href="https://portfolio-5lcr.vercel.app/"
-        title="Personal portfolio"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img src="/static/img/g.png" alt="Portfolio" width="20" height="20" />
-      </a>
+        <div class="field">
+          <label for="length">Password length</label>
+          <div class="length-control">
+            <input type="range" id="length" min="6" max="64" value="16" />
+            <span id="lengthValue">16</span>
+          </div>
+        </div>
 
-      <div class="project-menu-items">
-        <a href="https://talo-plum.vercel.app/login" title="Talo" target="_blank" rel="noopener noreferrer">
-          <img src="/static/img/talo.png" alt="Talo" width="20" height="20" />
-        </a>
+        <div class="options">
+          <label class="option">
+            <input type="checkbox" id="numbers" checked />
+            <span>Include numbers</span>
+          </label>
+          <label class="option">
+            <input type="checkbox" id="symbols" checked />
+            <span>Include symbols</span>
+          </label>
+        </div>
 
-        <a href="https://mova-sepia.vercel.app/" title="Capture. Organize. Do." target="_blank" rel="noopener noreferrer">
-          <img src="/static/img/mova.png" alt="Capture. Organize. Do." width="20" height="20" />
-        </a>
+        <button id="generateBtn" class="primary-btn">Generate Password</button>
 
-        <a href="https://refine-steel.vercel.app/" title="Refine" target="_blank" rel="noopener noreferrer">
-          <img src="/static/img/refine.png" alt="Refine" width="20" height="20" />
-        </a>
+        <div id="generatedResult" class="result hidden">
+          <div class="result-header">
+            <label>Generated password</label>
+            <button id="copyBtn" class="icon-btn" title="Copy password">Copy</button>
+          </div>
+          <div class="password-output">
+            <span id="generatedPassword"></span>
+          </div>
+          <p id="generatedInfo" class="result-info"></p>
+        </div>
+      </section>
 
-        <a href="https://rise-inky-rho.vercel.app/login" title="Rise" target="_blank" rel="noopener noreferrer">
-          <img src="/static/img/rise.png" alt="Rise" width="20" height="15" />
-        </a>
-      </div>
-    </nav>
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">02 / AUDITOR</span>
+            <h3>Password Strength</h3>
+            <p>Check how secure your password is.</p>
+          </div>
+          <span class="card-icon">◈</span>
+        </div>
 
-    <main class="container">
-      <header class="header">
-        <section class="intro">
-          <h2>Password Security API.</h2>
-          <p>
-            Generate cryptographically secure passwords and evaluate the
-            strength of existing ones.
+        <div class="field">
+          <label for="passwordInput">Your password</label>
+          <div class="input-wrapper">
+            <input type="password" id="passwordInput" placeholder="Enter a password..." autocomplete="off" />
+            <button id="togglePassword" class="icon-btn" type="button">Show</button>
+          </div>
+        </div>
+
+        <button id="evaluateBtn" class="primary-btn">Evaluate Password</button>
+
+        <div id="evaluationResult" class="result hidden">
+          <div class="strength-header">
+            <div>
+              <label>Password strength</label>
+              <h4 id="strengthLevel"></h4>
+            </div>
+            <span id="strengthScore"></span>
+          </div>
+          <div class="progress-track">
+            <div id="strengthBar" class="progress-bar"></div>
+          </div>
+          <div class="suggestions">
+            <label>Recommendations</label>
+            <ul id="suggestionsList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">03 / PASSPHRASE</span>
+            <h3>Passphrase Generator</h3>
+            <p>Create a memorable and secure passphrase.</p>
+          </div>
+          <span class="card-icon">✧</span>
+        </div>
+
+        <div class="field">
+          <label for="wordCount">Number of words</label>
+          <select id="wordCount">
+            <option value="8">8 words</option>
+            <option value="9">9 words</option>
+            <option value="10" selected>10 words</option>
+            <option value="11">11 words</option>
+            <option value="12">12 words</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="separator">Word separator</label>
+          <select id="separator">
+            <option value="-">Hyphen (-)</option>
+            <option value="_">Underscore (_)</option>
+            <option value=".">Period (.)</option>
+          </select>
+        </div>
+
+        <label class="option">
+          <input type="checkbox" id="phraseNumbers" checked />
+          <span>Add a number</span>
+        </label>
+
+        <br />
+        <button id="generatePhraseBtn" class="primary-btn">
+          Generate Passphrase
+        </button>
+
+        <div id="phraseResult" class="result hidden">
+          <div class="result-header">
+            <label>Generated passphrase</label>
+            <button id="copyPhraseBtn" class="icon-btn" type="button">
+              Copy
+            </button>
+          </div>
+          <div class="password-output">
+            <span id="generatedPhrase"></span>
+          </div>
+          <p id="phraseInfo" class="result-info"></p>
+        </div>
+      </section>
+
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">04 / SECURITY ANALYZER</span>
+            <h3>Security Analyzer</h3>
+            <p>Analyze entropy and estimated cracking time.</p>
+          </div>
+          <span class="card-icon">◉</span>
+        </div>
+
+        <div class="field">
+          <label for="analyzerPassword">Password or passphrase</label>
+          <div class="input-wrapper">
+            <input type="password" id="analyzerPassword" placeholder="Enter password or passphrase..."
+              autocomplete="off" />
+            <button id="toggleAnalyzerPassword" class="icon-btn" type="button">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <button id="analyzeBtn" class="primary-btn">
+          Analyze Security
+        </button>
+
+        <div id="analyzerResult" class="result hidden">
+          <div class="strength-header">
+            <div>
+              <label>Security level</label>
+              <h4 id="analyzerLevel"></h4>
+            </div>
+            <span id="analyzerEntropy"></span>
+          </div>
+
+          <div class="progress-track">
+            <div id="entropyBar" class="progress-bar"></div>
+          </div>
+
+          <div class="suggestions">
+            <label>Estimated cracking time</label>
+            <p id="crackingTime"></p>
+          </div>
+
+          <p class="result-info">
+            Theoretical estimate only. Actual cracking time depends on attack methods,
+            hardware and password patterns.
           </p>
-        </section>
 
-        <img src="/static/img/logo.png" width="100" alt="Password Security API" />
-      </header>
+          <p id="analyzerAssumptions" class="result-info"></p>
+        </div>
+      </section>
 
-      <div class="tools-grid">
-        <section class="card">
-          <div class="card-header">
-            <div>
-              <span class="eyebrow">01 / GENERATOR</span>
-              <h3>Password Generator</h3>
-              <p>Create a strong, random password.</p>
-            </div>
-            <span class="card-icon">✳</span>
-          </div>
 
-          <div class="field">
-            <label for="length">Password length</label>
-            <div class="length-control">
-              <input type="range" id="length" min="6" max="64" value="16" />
-              <span id="lengthValue">16</span>
-            </div>
-          </div>
 
-          <div class="options">
-            <label class="option">
-              <input type="checkbox" id="numbers" checked />
-              <span>Include numbers</span>
-            </label>
-            <label class="option">
-              <input type="checkbox" id="symbols" checked />
-              <span>Include symbols</span>
-            </label>
-          </div>
+    </div>
 
-          <button id="generateBtn" class="primary-btn">Generate Password</button>
+    <footer class="footer">
+      <span>
+        Your passwords are never stored, logged, or saved in any database.
+        <br />
+        All operations are performed in real time, and your data is
+        discarded immediately after processing.
+        <br />
+        Your privacy and security come first.
+      </span>
 
-          <div id="generatedResult" class="result hidden">
-            <div class="result-header">
-              <label>Generated password</label>
-              <button id="copyBtn" class="icon-btn" title="Copy password">Copy</button>
-            </div>
-            <div class="password-output">
-              <span id="generatedPassword"></span>
-            </div>
-            <p id="generatedInfo" class="result-info"></p>
-          </div>
-        </section>
+      <a href="/docs" target="_blank" rel="noopener noreferrer" class="docs-link">
+        API Documentation ↗
+      </a>
+      <script src="/static/js/app.js" de fer></script>
+    </footer>
+  </main>
 
-        <section class="card">
-          <div class="card-header">
-            <div>
-              <span class="eyebrow">02 / AUDITOR</span>
-              <h3>Password Strength</h3>
-              <p>Check how secure your password is.</p>
-            </div>
-            <span class="card-icon">◈</span>
-          </div>
+</body>
 
-          <div class="field">
-            <label for="passwordInput">Your password</label>
-            <div class="input-wrapper">
-              <input
-                type="password"
-                id="passwordInput"
-                placeholder="Enter a password..."
-                autocomplete="off"
-              />
-              <button id="togglePassword" class="icon-btn" type="button">Show</button>
-            </div>
-          </div>
-
-          <button id="evaluateBtn" class="primary-btn">Evaluate Password</button>
-
-          <div id="evaluationResult" class="result hidden">
-            <div class="strength-header">
-              <div>
-                <label>Password strength</label>
-                <h4 id="strengthLevel"></h4>
-              </div>
-              <span id="strengthScore"></span>
-            </div>
-            <div class="progress-track">
-              <div id="strengthBar" class="progress-bar"></div>
-            </div>
-            <div class="suggestions">
-              <label>Recommendations</label>
-              <ul id="suggestionsList"></ul>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <footer class="footer">
-        <span>
-          Your passwords are never stored, logged, or saved in any database.
-          <br />
-          All operations are performed in real time, and your data is
-          discarded immediately after processing.
-          <br />
-          Your privacy and security come first.
-        </span>
-
-        <a href="/docs" target="_blank" rel="noopener noreferrer" class="docs-link">
-          API Documentation ↗
-        </a>
-      </footer>
-    </main>
-
-    <script src="/static/js/app.js" defer></script>
-  </body>
 </html>

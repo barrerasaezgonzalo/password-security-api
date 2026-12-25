@@ -156,10 +156,10 @@ input[type="range"] {
   margin-bottom: 24px;
 }
 
-.field > label,
+.field>label,
 .result-header label,
 .strength-header label,
-.suggestions > label {
+.suggestions>label {
   display: block;
   margin-bottom: 10px;
   color: var(--muted);
@@ -307,7 +307,7 @@ input[type="range"] {
   font-size: 20px;
 }
 
-.strength-header > span {
+.strength-header>span {
   color: var(--muted);
   font-size: 14px;
 }

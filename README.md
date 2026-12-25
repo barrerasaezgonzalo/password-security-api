@@ -1,6 +1,6 @@
 # 🔐 Password Security API
 
-A password security toolkit built with **Python, FastAPI, HTML, CSS, and JavaScript** to generate cryptographically secure passwords and evaluate the strength of existing ones.
+A password security toolkit built with **Python, FastAPI, HTML, CSS, and JavaScript** to generate secure passwords and passphrases, evaluate password strength, and analyze password entropy.
 
 🔗 **Live Application:** [Try Password Security](https://password-security-api-r0y8.onrender.com)
 
@@ -10,21 +10,23 @@ A password security toolkit built with **Python, FastAPI, HTML, CSS, and JavaScr
 
 ## ✨ Features
 
-- **Secure Password Generation (`GET /generar`):** Generates cryptographically secure passwords with customizable length (6 to 64 characters), including optional numbers and special symbols.
-- **Password Strength Assessment (`POST /evaluar`):** Analyzes password strength based on length, uppercase letters, lowercase letters, numbers, and symbols. Returns a strength level (`Weak`, `Medium`, `Strong`) along with actionable recommendations.
-- **Interactive Web Interface:** A clean, responsive interface to generate passwords, copy them to the clipboard, and evaluate password strength.
-- **Real-time Results:** Instantly displays password strength, score, and recommendations.
-- **Automatic API Documentation:** Built-in Swagger UI, ready to test directly from your browser.
+- **Password Generator (`GET /generar`):** Generates cryptographically secure passwords with customizable length (6–64 characters), optional numbers, and special symbols.
+- **Password Strength Assessment (`POST /evaluar`):** Evaluates passwords based on length, uppercase and lowercase letters, numbers, and special characters. Returns a security level, score, and actionable recommendations.
+- **Passphrase Generator (`GET /frase`):** Creates memorable passphrases using randomly selected words, customizable word count (8–12), separators, and an optional number.
+- **Security Analyzer (`POST /analizar`):** Estimates password entropy in bits, security level, and theoretical cracking time.
+- **Interactive Web Interface:** A clean, responsive interface to generate passwords and passphrases, copy results, and analyze password security.
+- **Real-time Results:** Displays security scores, entropy, recommendations, and estimated cracking times.
+- **Automatic API Documentation:** Built-in Swagger UI, available directly through the browser.
 
 ---
 
 ## 🛠️ Tech Stack & Technical Decisions
 
-- **Python 3 + FastAPI:** Backend framework chosen for its performance, type safety, and automatic OpenAPI documentation generation.
+- **Python 3 + FastAPI:** Backend framework chosen for its performance, type safety, and automatic OpenAPI documentation.
 - **HTML5, CSS3 & Vanilla JavaScript:** Lightweight frontend without additional frameworks or build tools.
-- **`secrets` Module Instead of `random`:** Uses Python's built-in `secrets` library, specifically designed to generate cryptographically strong tokens and passwords (CSPRNG), avoiding the predictability of standard pseudo-random number generators.
-- **Pydantic Validation:** Ensures strict data types and clear error responses for invalid inputs.
-- **Stateless Architecture:** No passwords are stored in databases or application logs.
+- **Python `secrets` Module:** Uses cryptographically secure random selection instead of the standard `random` module.
+- **Pydantic Validation:** Validates incoming request data and provides structured error responses.
+- **Stateless Architecture:** Passwords are not stored in a database by the application.
 
 ---
 
@@ -32,9 +34,11 @@ A password security toolkit built with **Python, FastAPI, HTML, CSS, and JavaScr
 
 **Privacy First**
 
-Your passwords are never stored in a database or intentionally logged by the application. Password generation and evaluation are performed in real time, and password data is not retained by the application after processing.
+Passwords are processed in real time and are not stored in a database by the application.
 
-Your privacy and security come first.
+The password generation and evaluation tools do not require user accounts or persistent storage.
+
+**Security Analyzer Disclaimer:** Entropy and cracking-time values are theoretical estimates based on character-set assumptions and an estimated number of guesses per second. Actual cracking difficulty depends on password patterns, attack methods, hardware, and hashing algorithms.
 
 ---
 
@@ -53,8 +57,10 @@ password-security-api/
     ├── css/
     │   └── styles.css       # Application styles
     │
-    └── js/
-        └── app.js           # Frontend logic and API integration
+    ├── js/
+    │   └── app.js           # Frontend logic and API integration
+    │
+    └── img/                  # Images and favicon
 ```
 
 ---
@@ -68,7 +74,7 @@ password-security-api/
    cd password-security-api
    ```
 
-2. **Create a virtual environment (optional but recommended):**
+2. **Create a virtual environment:**
 
    ```bash
    python -m venv venv
@@ -105,23 +111,25 @@ password-security-api/
 
 ## 📡 API Endpoints
 
-| Method | Endpoint   | Description                   |
-| ------ | ---------- | ----------------------------- |
-| GET    | `/`        | Web application               |
-| GET    | `/health`  | API health check              |
-| GET    | `/generar` | Generate a secure password    |
-| POST   | `/evaluar` | Evaluate password strength    |
-| GET    | `/docs`    | Interactive API documentation |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Web application |
+| GET | `/health` | API health check |
+| GET | `/generar` | Generate a secure password |
+| POST | `/evaluar` | Evaluate password strength |
+| GET | `/frase` | Generate a secure passphrase |
+| POST | `/analizar` | Analyze password entropy and estimated cracking time |
+| GET | `/docs` | Interactive API documentation |
 
 ### 1. Generate a Password (`GET /generar`)
 
 **Optional parameters:**
 
-| Parameter  | Default | Description             |
-| ---------- | ------- | ----------------------- |
-| `longitud` | 12      | Password length (6–64)  |
-| `numeros`  | true    | Include numbers         |
-| `simbolos` | true    | Include special symbols |
+| Parameter | Default | Description |
+|---|---:|---|
+| `longitud` | 12 | Password length (6–64) |
+| `numeros` | true | Include numbers |
+| `simbolos` | true | Include special symbols |
 
 **Request:**
 
@@ -134,15 +142,15 @@ curl "http://127.0.0.1:8000/generar?longitud=16&numeros=true&simbolos=true"
 ```json
 {
   "password": "k9#mP2$vL8@qR4!z",
-  "length": 16,
-  "configuration": {
-    "numbers": true,
-    "symbols": true
+  "longitud": 16,
+  "configuracion": {
+    "numeros": true,
+    "simbolos": true
   }
 }
 ```
 
-### 2. Evaluate a Password (`POST /evaluar`)
+### 2. Evaluate Password Strength (`POST /evaluar`)
 
 **Request:**
 
@@ -156,15 +164,68 @@ curl -X POST "http://127.0.0.1:8000/evaluar" \
 
 ```json
 {
-  "level": "Medium",
-  "score": "4/6",
-  "length": 13,
-  "suggestions": [
+  "nivel": "Medium",
+  "puntaje": "4/6",
+  "longitud": 13,
+  "sugerencias": [
     "Add at least one uppercase letter.",
     "Add at least one special character."
   ]
 }
 ```
+
+### 3. Generate a Passphrase (`GET /frase`)
+
+**Optional parameters:**
+
+| Parameter | Default | Description |
+|---|---|---|
+| `cantidad` | 10 | Number of words (8–12) |
+| `separador` | `-` | Word separator |
+| `numeros` | true | Append a random number |
+
+**Request:**
+
+```bash
+curl "http://127.0.0.1:8000/frase?cantidad=10&separador=-&numeros=true"
+```
+
+**Response (`200 OK`):**
+
+```json
+{
+  "frase": "crystal-pencil-dragon-bridge-silver-rocket-butter-cloud-picnic-forest8",
+  "cantidad_palabras": 10,
+  "separador": "-",
+  "numeros": true
+}
+```
+
+### 4. Analyze Password Security (`POST /analizar`)
+
+Analyzes password entropy and estimates theoretical cracking time based on the detected character set.
+
+**Request:**
+
+```bash
+curl -X POST "http://127.0.0.1:8000/analizar" \
+  -H "Content-Type: application/json" \
+  -d '{"password": "MySecurePassword123!"}'
+```
+
+**Response (`200 OK`):**
+
+```json
+{
+  "length": 20,
+  "entropy_bits": 123.0,
+  "estimated_cracking_time": "Example estimate",
+  "security_level": "Very Strong",
+  "assumptions": "Estimated at 10 billion guesses per second, exhaustive search."
+}
+```
+
+*Note: The response values above are illustrative. Actual results depend on the password submitted.*
 
 ---
 
@@ -172,14 +233,14 @@ curl -X POST "http://127.0.0.1:8000/evaluar" \
 
 The application is deployed on **Render** as a single web service.
 
-The FastAPI application serves both the frontend and backend, keeping everything under the same domain.
+FastAPI serves both the frontend and backend under the same domain:
 
-- Frontend: served through `/`
-- Static assets: served through `/static`
-- API endpoints: served directly by FastAPI
-- Swagger documentation: available at `/docs`
+- **Frontend:** Served through `/`
+- **Static assets:** Served through `/static`
+- **API endpoints:** Served directly by FastAPI
+- **Swagger documentation:** Available at `/docs`
 
-<img width="1497" height="763" alt="api" src="https://github.com/user-attachments/assets/fc38e6ae-cb5b-4203-91c3-64d1c2fdedbb" />
+<img alt="api" src="https://github.com/user-attachments/assets/fc38e6ae-cb5b-4203-91c3-64d1c2fdedbb" />
 
 ---
 
