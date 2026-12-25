@@ -4,13 +4,96 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#09090b" />
-    <link rel="icon" type="image/png" href="/static/img/favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="/static/img/favicon.ico" />
     <title>Password Security API</title>
-
     <link rel="stylesheet" href="/static/css/styles.css" />
+
+    <style>
+      .project-menu {
+        position: fixed;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding: 8px;
+        border: 1px solid #27272a;
+        border-radius: 8px;
+        background: rgba(24, 24, 27, 0.9);
+        opacity: 0.5;
+        transition: opacity 300ms;
+      }
+
+      .project-menu:hover,
+      .project-menu:focus-within {
+        opacity: 1;
+      }
+
+      .project-menu a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .project-menu img {
+        display: block;
+        object-fit: contain;
+      }
+
+      .project-menu-items {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 700ms ease, opacity 500ms ease;
+      }
+
+      .project-menu:hover .project-menu-items,
+      .project-menu:focus-within .project-menu-items {
+        max-height: 200px;
+        opacity: 1;
+        padding-top: 16px;
+      }
+    </style>
   </head>
 
   <body>
+    <nav class="project-menu" aria-label="Other projects">
+      <a
+        href="https://portfolio-5lcr.vercel.app/"
+        title="Personal portfolio"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img src="/static/img/g.png" alt="Portfolio" width="20" height="20" />
+      </a>
+
+      <div class="project-menu-items">
+        <a href="https://talo-plum.vercel.app/login" title="Talo" target="_blank" rel="noopener noreferrer">
+          <img src="/static/img/talo.png" alt="Talo" width="20" height="20" />
+        </a>
+
+        <a href="https://mova-sepia.vercel.app/" title="Capture. Organize. Do." target="_blank" rel="noopener noreferrer">
+          <img src="/static/img/mova.png" alt="Capture. Organize. Do." width="20" height="20" />
+        </a>
+
+        <a href="https://refine-steel.vercel.app/" title="Refine" target="_blank" rel="noopener noreferrer">
+          <img src="/static/img/refine.png" alt="Refine" width="20" height="20" />
+        </a>
+
+        <a href="https://rise-inky-rho.vercel.app/login" title="Rise" target="_blank" rel="noopener noreferrer">
+          <img src="/static/img/rise.png" alt="Rise" width="20" height="15" />
+        </a>
+      </div>
+    </nav>
+
     <main class="container">
       <header class="header">
         <section class="intro">
@@ -21,15 +104,10 @@
           </p>
         </section>
 
-        <img
-          src="/static/img/logo.png"
-          width="100"
-          alt="Password Security API"
-        />
+        <img src="/static/img/logo.png" width="100" alt="Password Security API" />
       </header>
 
       <div class="tools-grid">
-        <!-- Password Generator -->
         <section class="card">
           <div class="card-header">
             <div>
@@ -53,25 +131,19 @@
               <input type="checkbox" id="numbers" checked />
               <span>Include numbers</span>
             </label>
-
             <label class="option">
               <input type="checkbox" id="symbols" checked />
               <span>Include symbols</span>
             </label>
           </div>
 
-          <button id="generateBtn" class="primary-btn">
-            Generate Password
-          </button>
+          <button id="generateBtn" class="primary-btn">Generate Password</button>
 
           <div id="generatedResult" class="result hidden">
             <div class="result-header">
               <label>Generated password</label>
-              <button id="copyBtn" class="icon-btn" title="Copy password">
-                Copy
-              </button>
+              <button id="copyBtn" class="icon-btn" title="Copy password">Copy</button>
             </div>
-
             <div class="password-output">
               <span id="generatedPassword"></span>
             </div>
@@ -79,7 +151,6 @@
           </div>
         </section>
 
-        <!-- Password Evaluator -->
         <section class="card">
           <div class="card-header">
             <div>
@@ -92,7 +163,6 @@
 
           <div class="field">
             <label for="passwordInput">Your password</label>
-
             <div class="input-wrapper">
               <input
                 type="password"
@@ -100,15 +170,11 @@
                 placeholder="Enter a password..."
                 autocomplete="off"
               />
-              <button id="togglePassword" class="icon-btn" type="button">
-                Show
-              </button>
+              <button id="togglePassword" class="icon-btn" type="button">Show</button>
             </div>
           </div>
 
-          <button id="evaluateBtn" class="primary-btn">
-            Evaluate Password
-          </button>
+          <button id="evaluateBtn" class="primary-btn">Evaluate Password</button>
 
           <div id="evaluationResult" class="result hidden">
             <div class="strength-header">
@@ -118,11 +184,9 @@
               </div>
               <span id="strengthScore"></span>
             </div>
-
             <div class="progress-track">
               <div id="strengthBar" class="progress-bar"></div>
             </div>
-
             <div class="suggestions">
               <label>Recommendations</label>
               <ul id="suggestionsList"></ul>
@@ -134,11 +198,14 @@
       <footer class="footer">
         <span>
           Your passwords are never stored, logged, or saved in any database.
-          <br />All operations are performed in real time, and your data is
-          discarded immediately after processing.<br />
-          Your privacy and security come first.</span
-        >
-        <a href="/docs" target="_blank" class="docs-link">
+          <br />
+          All operations are performed in real time, and your data is
+          discarded immediately after processing.
+          <br />
+          Your privacy and security come first.
+        </span>
+
+        <a href="/docs" target="_blank" rel="noopener noreferrer" class="docs-link">
           API Documentation ↗
         </a>
       </footer>
