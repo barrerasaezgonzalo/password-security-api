@@ -179,6 +179,8 @@ The FastAPI application serves both the frontend and backend, keeping everything
 - API endpoints: served directly by FastAPI
 - Swagger documentation: available at `/docs`
 
+<img width="1497" height="763" alt="api" src="https://github.com/user-attachments/assets/fc38e6ae-cb5b-4203-91c3-64d1c2fdedbb" />
+
 ---
 
 ## 📄 License
