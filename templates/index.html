@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="icon" type="image/png" href="/static/img/favicon.ico" />
+    <title>Password Security API</title>
+
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+
+  <body>
+    <main class="container">
+      <header class="header">
+        <section class="intro">
+          <h2>Password Security API.</h2>
+          <p>
+            Generate cryptographically secure passwords and evaluate the
+            strength of existing ones.
+          </p>
+        </section>
+
+        <img
+          src="/static/img/logo.png"
+          width="100"
+          alt="Password Security API"
+        />
+      </header>
+
+      <div class="tools-grid">
+        <!-- Password Generator -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">01 / GENERATOR</span>
+              <h3>Password Generator</h3>
+              <p>Create a strong, random password.</p>
+            </div>
+            <span class="card-icon">✳</span>
+          </div>
+
+          <div class="field">
+            <label for="length">Password length</label>
+            <div class="length-control">
+              <input type="range" id="length" min="6" max="64" value="16" />
+              <span id="lengthValue">16</span>
+            </div>
+          </div>
+
+          <div class="options">
+            <label class="option">
+              <input type="checkbox" id="numbers" checked />
+              <span>Include numbers</span>
+            </label>
+
+            <label class="option">
+              <input type="checkbox" id="symbols" checked />
+              <span>Include symbols</span>
+            </label>
+          </div>
+
+          <button id="generateBtn" class="primary-btn">
+            Generate Password
+          </button>
+
+          <div id="generatedResult" class="result hidden">
+            <div class="result-header">
+              <label>Generated password</label>
+              <button id="copyBtn" class="icon-btn" title="Copy password">
+                Copy
+              </button>
+            </div>
+
+            <div class="password-output">
+              <span id="generatedPassword"></span>
+            </div>
+            <p id="generatedInfo" class="result-info"></p>
+          </div>
+        </section>
+
+        <!-- Password Evaluator -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">02 / AUDITOR</span>
+              <h3>Password Strength</h3>
+              <p>Check how secure your password is.</p>
+            </div>
+            <span class="card-icon">◈</span>
+          </div>
+
+          <div class="field">
+            <label for="passwordInput">Your password</label>
+
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="passwordInput"
+                placeholder="Enter a password..."
+                autocomplete="off"
+              />
+              <button id="togglePassword" class="icon-btn" type="button">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <button id="evaluateBtn" class="primary-btn">
+            Evaluate Password
+          </button>
+
+          <div id="evaluationResult" class="result hidden">
+            <div class="strength-header">
+              <div>
+                <label>Password strength</label>
+                <h4 id="strengthLevel"></h4>
+              </div>
+              <span id="strengthScore"></span>
+            </div>
+
+            <div class="progress-track">
+              <div id="strengthBar" class="progress-bar"></div>
+            </div>
+
+            <div class="suggestions">
+              <label>Recommendations</label>
+              <ul id="suggestionsList"></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <span>
+          Your passwords are never stored, logged, or saved in any database.
+          <br />All operations are performed in real time, and your data is
+          discarded immediately after processing.<br />
+          Your privacy and security come first.</span
+        >
+        <a href="/docs" target="_blank" class="docs-link">
+          API Documentation ↗
+        </a>
+      </footer>
+    </main>
+
+    <script src="/static/js/app.js" defer></script>
+  </body>
+</html>

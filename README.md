@@ -1,97 +1,186 @@
-# 🔐 API de Seguridad de Contraseñas
+# 🔐 Password Security API
 
-Microservicio REST desarrollado con **Python** y **FastAPI** para generar contraseñas criptográficamente seguras y auditar la fortaleza de claves existentes.
+A password security toolkit built with **Python, FastAPI, HTML, CSS, and JavaScript** to generate cryptographically secure passwords and evaluate the strength of existing ones.
 
-🔗 **Demo en vivo (Swagger UI):** [Probar API aquí](https://password-security-api-r0y8.onrender.com/docs)
+🔗 **Live Application:** [Try Password Security](https://password-security-api-r0y8.onrender.com)
 
----
-
-## ✨ Características
-- **Generación segura (`GET /generar`):** Crea contraseñas aleatorias personalizando longitud (6 a 64 caracteres), inclusión de números y símbolos especiales.
-- **Auditoría de fortaleza (`POST /evaluar`):** Analiza una contraseña según estándares de seguridad (longitud, mayúsculas, minúsculas, números y símbolos) y devuelve un nivel (`Débil`, `Media`, `Fuerte`) junto con recomendaciones accionables.
-- **Documentación interactiva automática:** Interfaz Swagger UI lista para probar directamente desde el navegador sin necesidad de herramientas externas.
+📚 **API Documentation (Swagger UI):** [Explore the API](https://password-security-api-r0y8.onrender.com/docs)
 
 ---
 
-## 🛠️ Stack y Decisiones Técnicas
-- **Python 3 + FastAPI:** Elegido por su alto rendimiento, tipado estático y generación automática de documentación OpenAPI.
-- **Módulo `secrets` en lugar de `random`:** Se utilizó la librería nativa `secrets` de Python, diseñada específicamente para generar tokens y contraseñas criptográficamente fuertes (CSPRNG), evitando la predictibilidad del generador pseudoaleatorio estándar.
-- **Validación con Pydantic:** Garantiza tipos de datos estrictos y respuestas de error claras ante entradas inválidas.
-- **Arquitectura *Stateless*:** No almacena ninguna contraseña en bases de datos ni logs por seguridad y privacidad.
+## ✨ Features
+
+- **Secure Password Generation (`GET /generar`):** Generates cryptographically secure passwords with customizable length (6 to 64 characters), including optional numbers and special symbols.
+- **Password Strength Assessment (`POST /evaluar`):** Analyzes password strength based on length, uppercase letters, lowercase letters, numbers, and symbols. Returns a strength level (`Weak`, `Medium`, `Strong`) along with actionable recommendations.
+- **Interactive Web Interface:** A clean, responsive interface to generate passwords, copy them to the clipboard, and evaluate password strength.
+- **Real-time Results:** Instantly displays password strength, score, and recommendations.
+- **Automatic API Documentation:** Built-in Swagger UI, ready to test directly from your browser.
 
 ---
 
-## 📂 Estructura del Proyecto
+## 🛠️ Tech Stack & Technical Decisions
 
-    password-api/
-    ├── main.py              # Lógica principal, endpoints y validación de modelos
-    ├── requirements.txt     # Dependencias del proyecto
-    └── README.md            # Documentación
-
----
-
-## 🚀 Instalación y Ejecución Local
-
-1. **Clona el repositorio:**
-
-       git clone https://github.com/barrerasaezgonzalo/password-security-api
-       cd password-api
-
-2. **Crea un entorno virtual (opcional pero recomendado):**
-
-       python -m venv venv
-       source venv/bin/activate  # En Windows: venv\Scripts\activate
-
-3. **Instala las dependencias:**
-
-       pip install -r requirements.txt
-
-4. **Levanta el servidor:**
-
-       uvicorn main:app --reload
-
-5. **Explora la API:** Abre `http://127.0.0` en tu navegador.
+- **Python 3 + FastAPI:** Backend framework chosen for its performance, type safety, and automatic OpenAPI documentation generation.
+- **HTML5, CSS3 & Vanilla JavaScript:** Lightweight frontend without additional frameworks or build tools.
+- **`secrets` Module Instead of `random`:** Uses Python's built-in `secrets` library, specifically designed to generate cryptographically strong tokens and passwords (CSPRNG), avoiding the predictability of standard pseudo-random number generators.
+- **Pydantic Validation:** Ensures strict data types and clear error responses for invalid inputs.
+- **Stateless Architecture:** No passwords are stored in databases or application logs.
 
 ---
 
-## 📡 Ejemplos de Uso
+## 🔒 Privacy & Security
 
-### 1. Generar una contraseña (`GET /generar`)
-**Petición:**
+**Privacy First**
 
-    curl -X GET "http://127.0.0"
+Your passwords are never stored in a database or intentionally logged by the application. Password generation and evaluation are performed in real time, and password data is not retained by the application after processing.
 
-**Respuesta (`200 OK`):**
-
-    {
-      "password": "k9#mP2$vL8@qR4!z",
-      "longitud": 16,
-      "configuracion": {
-        "numeros": true,
-        "simbolos": true
-      }
-    }
-
-### 2. Evaluar una contraseña (`POST /evaluar`)
-**Petición:**
-
-    curl -X POST "http://127.0.0" \
-      -H "Content-Type: application/json" \
-      -d '{"password": "mipassword123"}'
-
-**Respuesta (`200 OK`):**
-
-    {
-      "nivel": "Media",
-      "puntaje": "4/6",
-      "longitud": 13,
-      "sugerencias": [
-        "Agrega al menos una letra mayúscula.",
-        "Añade al menos un símbolo especial."
-      ]
-    }
+Your privacy and security come first.
 
 ---
 
-## 📄 Licencia
-Este proyecto está bajo la Licencia MIT.
+## 📂 Project Structure
+
+```text
+password-security-api/
+├── main.py                  # FastAPI application and API endpoints
+├── requirements.txt         # Python dependencies
+├── README.md                # Project documentation
+│
+├── templates/
+│   └── index.html           # Main web interface
+│
+└── static/
+    ├── css/
+    │   └── styles.css       # Application styles
+    │
+    └── js/
+        └── app.js           # Frontend logic and API integration
+```
+
+---
+
+## 🚀 Installation & Local Setup
+
+1. **Clone the repository:**
+
+   ```bash
+   git clone https://github.com/barrerasaezgonzalo/password-security-api.git
+   cd password-security-api
+   ```
+
+2. **Create a virtual environment (optional but recommended):**
+
+   ```bash
+   python -m venv venv
+   ```
+
+   Activate it:
+
+   ```bash
+   # Linux / macOS
+   source venv/bin/activate
+
+   # Windows
+   venv\Scripts\activate
+   ```
+
+3. **Install dependencies:**
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Start the development server:**
+
+   ```bash
+   python -m uvicorn main:app --reload
+   ```
+
+5. **Open the application:**
+
+   - Web interface: `http://127.0.0.1:8000`
+   - API documentation: `http://127.0.0.1:8000/docs`
+
+---
+
+## 📡 API Endpoints
+
+| Method | Endpoint   | Description                   |
+| ------ | ---------- | ----------------------------- |
+| GET    | `/`        | Web application               |
+| GET    | `/health`  | API health check              |
+| GET    | `/generar` | Generate a secure password    |
+| POST   | `/evaluar` | Evaluate password strength    |
+| GET    | `/docs`    | Interactive API documentation |
+
+### 1. Generate a Password (`GET /generar`)
+
+**Optional parameters:**
+
+| Parameter  | Default | Description             |
+| ---------- | ------- | ----------------------- |
+| `longitud` | 12      | Password length (6–64)  |
+| `numeros`  | true    | Include numbers         |
+| `simbolos` | true    | Include special symbols |
+
+**Request:**
+
+```bash
+curl "http://127.0.0.1:8000/generar?longitud=16&numeros=true&simbolos=true"
+```
+
+**Response (`200 OK`):**
+
+```json
+{
+  "password": "k9#mP2$vL8@qR4!z",
+  "length": 16,
+  "configuration": {
+    "numbers": true,
+    "symbols": true
+  }
+}
+```
+
+### 2. Evaluate a Password (`POST /evaluar`)
+
+**Request:**
+
+```bash
+curl -X POST "http://127.0.0.1:8000/evaluar" \
+  -H "Content-Type: application/json" \
+  -d '{"password": "mypassword123"}'
+```
+
+**Response (`200 OK`):**
+
+```json
+{
+  "level": "Medium",
+  "score": "4/6",
+  "length": 13,
+  "suggestions": [
+    "Add at least one uppercase letter.",
+    "Add at least one special character."
+  ]
+}
+```
+
+---
+
+## 🚀 Deployment
+
+The application is deployed on **Render** as a single web service.
+
+The FastAPI application serves both the frontend and backend, keeping everything under the same domain.
+
+- Frontend: served through `/`
+- Static assets: served through `/static`
+- API endpoints: served directly by FastAPI
+- Swagger documentation: available at `/docs`
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
