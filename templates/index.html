@@ -12,14 +12,30 @@
 </head>
 
 <body>
-  
   <script>
-    fetch("/static/dock.html")
-      .then(response => response.text())
-      .then(html => {
-        document.body.insertAdjacentHTML("beforeend", html);
-      });
-  </script>
+fetch("/static/dock.html")
+  .then(response => response.text())
+  .then(html => {
+    document.body.insertAdjacentHTML("beforeend", html);
+
+    const projects = [
+      { name: "Talo", url: "https://talo-plum.vercel.app/login", image: "talo.png" },
+      { name: "Password Security API", url: "https://password-security-api-r0y8.onrender.com/", image: "password-api.png" },
+      { name: "Refine", url: "https://refine-steel.vercel.app/", image: "refine.png" },
+      { name: "Rise", url: "https://rise-inky-rho.vercel.app/login", image: "rise.png" },
+      { name: "Mova", url: "https://mova-sepia.vercel.app/", image: "mova.png" }
+    ];
+
+    const items = document.querySelector(".dock-items");
+
+    items.innerHTML = projects.map(p => `
+      <a href="${p.url}" title="${p.name}" target="_blank" rel="noopener noreferrer">
+        <img src="/static/img/${p.image}" alt="${p.name}">
+      </a>
+    `).join("");
+  });
+</script>
+
 
   <main class="container">
     <header class="header">
